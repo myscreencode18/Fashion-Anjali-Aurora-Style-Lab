@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  /* ===== Midnight & Earth Palette ===== */
+
+  /* Backgrounds */
+  --color-bg-primary: #121212; /* Deep Charcoal */
+  --color-bg-earthy: #181512;  /* Warmer dark for local sections */
+
+  /* Accents */
+  --color-accent-cyan: #00ffff; /* Electric Cyan */
+  --color-accent-terracotta: #c18b54;
+  --color-accent-sage: #5c6e58;
+
+  /* Text */
+  --color-text-primary: #f5f5f5; /* Soft Cream */
+  --color-text-muted: #8e8e8e;   /* Cool Grey */
+}
+
+
+/* ===== Typography ===== */
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Primary Editorial Headings */
+.heading-primary {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Secondary Headings / Labels */
+.heading-secondary {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Body Copy */
+.text-body {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  color: var(--color-text-primary);
+}
+
+/* Muted Text */
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+/* Quotes / Personal Notes */
+.text-quote {
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Interactive hover glow */
+.hover-glow {
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.hover-glow:hover {
+  color: var(--color-accent-cyan);
+  border-color: var(--color-accent-cyan);
+}
+
+.section-studio {
+  background-color: var(--color-bg-primary);
+}
+
+.section-local {
+  background-color: var(--color-bg-earthy);
+}
+
+/* Glow effect for cards */
+.glow-card {
+  position: relative;
+  border-radius: 1rem;
+  transition: box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    var(--color-accent-cyan),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.glow-card:hover::before,
+.glow-card:focus-visible::before {
+  opacity: 1;
+}
+
+.glow-card:hover {
+  box-shadow:
+    0 0 20px rgba(0, 255, 255, 0.25),
+    0 0 40px rgba(0, 255, 255, 0.15);
+}
+.glow-card:active {
+  box-shadow:
+    0 0 25px rgba(0, 255, 255, 0.35),
+    0 0 50px rgba(0, 255, 255, 0.2);
+}
+.glow-card.soft:hover {
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.15);
+}
